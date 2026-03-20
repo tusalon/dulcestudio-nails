@@ -1,22 +1,22 @@
-// sw.js - Service Worker para Nail's YEY93
+// sw.js - Service Worker para Dulce Studio's Nails
 
-const CACHE_NAME = 'nails-yey93-v1';
+const CACHE_NAME = 'dulce-studio-nails-v1';
 const urlsToCache = [
-  '/nailsyey/',
-  '/nailsyey/index.html',
-  '/nailsyey/admin.html',
-  '/nailsyey/admin-login.html',
-  '/nailsyey/setup-wizard.html',
-  '/nailsyey/editar-negocio.html',
-  '/nailsyey/manifest.json',
-  '/nailsyey/icons/icon-72x72.png',
-  '/nailsyey/icons/icon-96x96.png',
-  '/nailsyey/icons/icon-128x128.png',
-  '/nailsyey/icons/icon-144x144.png',
-  '/nailsyey/icons/icon-152x152.png',
-  '/nailsyey/icons/icon-192x192.png',
-  '/nailsyey/icons/icon-384x384.png',
-  '/nailsyey/icons/icon-512x512.png'
+  '/dulcestudio-nails/',
+  '/dulcestudio-nails/index.html',
+  '/dulcestudio-nails/admin.html',
+  '/dulcestudio-nails/admin-login.html',
+  '/dulcestudio-nails/setup-wizard.html',
+  '/dulcestudio-nails/editar-negocio.html',
+  '/dulcestudio-nails/manifest.json',
+  '/dulcestudio-nails/icons/icon-72x72.png',
+  '/dulcestudio-nails/icons/icon-96x96.png',
+  '/dulcestudio-nails/icons/icon-128x128.png',
+  '/dulcestudio-nails/icons/icon-144x144.png',
+  '/dulcestudio-nails/icons/icon-152x152.png',
+  '/dulcestudio-nails/icons/icon-192x192.png',
+  '/dulcestudio-nails/icons/icon-384x384.png',
+  '/dulcestudio-nails/icons/icon-512x512.png'
 ];
 
 // ============================================
@@ -108,7 +108,7 @@ self.addEventListener('fetch', event => {
           }
           // Si no hay cache y es imagen, devolver icon por defecto
           if (event.request.url.match(/\.(jpg|jpeg|png|gif|svg|webp)$/)) {
-            return caches.match('/nailsyey/icons/icon-192x192.png');
+            return caches.match('/dulcestudio-nails/icons/icon-192x192.png');
           }
           return new Response('Error de red', { status: 408 });
         });
@@ -138,6 +138,6 @@ self.addEventListener('message', event => {
   }
 });
 
-console.log('✅ Service Worker configurado para Nail\'s YEY93');
+console.log('✅ Service Worker configurado para Dulce Studio\'s Nails');
 console.log('📦 Cache:', CACHE_NAME);
 console.log('📄 Archivos a cachear:', urlsToCache.length);
